@@ -1,7 +1,7 @@
 {
   "version": "0.3",
   "brand": { "name": "Open Agentic Web Kit" },
-  "llm_router": { "kind": "mock", "model": "deterministic-demo", "byok": false },
+  "llm_router": { "kind": "browser-local", "model": "Xenova/all-MiniLM-L6-v2", "byok": false },
   "allowed_peers": ["https://raw.githubusercontent.com"],
   "peer_policy": { "allowed_origins": ["https://raw.githubusercontent.com"] },
   "networks": [

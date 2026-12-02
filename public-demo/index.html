@@ -3,8 +3,8 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <meta name="description" content="A deterministic browser demo of the Open Agentic Web Kit with a sample visit planner and inspectable execution.">
-  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; connect-src 'self' https://raw.githubusercontent.com; object-src 'none'; base-uri 'none'; form-action 'none'">
+  <meta name="description" content="Inspect agent calls, consent decisions, and local semantic ranking in a sample museum visit planner.">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'wasm-unsafe-eval' blob: https://cdn.jsdelivr.net; connect-src 'self' https://raw.githubusercontent.com https://cdn.jsdelivr.net https://huggingface.co https://*.cdn.hf.co; worker-src 'self' blob:; object-src 'none'; base-uri 'none'; form-action 'none'">
   <title>Open Agentic Web Kit — Visit planner</title>
   <link rel="stylesheet" href="styles.css">
   <script type="module" src="app.mjs"></script>
@@ -17,7 +17,7 @@
     </header>
     <section class="intro" aria-labelledby="title">
       <h1>Plan a museum visit</h1>
-      <p>Two browser agents read the venue’s sample details and consult a separate transit network with your approval. This preview uses a deterministic simulator and fictional data.</p>
+      <p>The visit guide reads venue details and consults a separate transit network with your approval. A browser model shows the details most relevant to your question first. The venue and timetable are fictional.</p>
     </section>
     <div class="workspace">
       <section class="panel venue" aria-labelledby="venue-title">
@@ -26,6 +26,7 @@
           <div><dt>Hours</dt><dd id="venue-hours">Tue–Sun, 10:00–18:00</dd></div>
           <div><dt>Admission</dt><dd id="venue-admission">Free</dd></div>
           <div><dt>Stop</dt><dd id="venue-stop">Museum Quay</dd></div>
+          <div id="transit-facts" hidden><dt>Peer timetable</dt><dd id="transit-source"></dd></div>
         </dl>
         <p id="saved-visit" class="receipt" hidden role="status"></p>
       </section>
@@ -41,6 +42,16 @@
             <option value="budget">Request budget exhausted</option>
           </select>
           <p id="scenario-summary" class="description">Ask for venue hours, admission, and transit.</p>
+          <label for="inference">Inference</label>
+          <select id="inference">
+            <option value="model">Local semantic ranking</option>
+            <option value="mock">Deterministic simulator</option>
+          </select>
+          <p id="inference-summary" class="description">Uses a 23 MB model to rank the source details in this browser.</p>
+          <div id="focus-field">
+            <label for="visit-focus">What would you like to know?</label>
+            <input id="visit-focus" name="focus" type="text" maxlength="240" value="When is the museum open, and how much is admission?">
+          </div>
           <button type="submit" id="run" disabled>Run scenario</button>
           <p id="status" class="status" role="status">Loading manifest…</p>
         </form>

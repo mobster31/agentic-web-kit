@@ -22,12 +22,13 @@ h1 { font-size: clamp(2rem, 5vw, 3.5rem); letter-spacing: -.055em; line-height: 
 .venue { background: #e6f4ef; border-color: #bfddd5; }
 h2 { font-size: 1.15rem; line-height: 1.26; }
 dl { display: grid; grid-template-columns: repeat(auto-fit, minmax(112px, 1fr)); gap: 10px 18px; margin: 18px 0 0; }
+#transit-facts { grid-column: 1 / -1; }
 dt { color: #3a5a55; font-size: .82rem; }
 dd { margin: 2px 0 0; font-weight: 650; }
 .receipt { margin-top: 14px; padding: 8px 10px; border-radius: 4px; background: #cde9e1; }
 label { display: block; margin-top: 10px; margin-bottom: 3px; font-size: .83rem; font-weight: 700; }
-select, button { font: inherit; border-radius: 6px; }
-select { width: 100%; padding: 7px 10px; color: #14283b; border: 1px solid #9cadb2; background: #fff; }
+select, input, button { font: inherit; border-radius: 6px; }
+select, input { width: 100%; padding: 7px 10px; color: #14283b; border: 1px solid #9cadb2; background: #fff; }
 .description, .status { color: #455867; font-size: .87rem; }
 .description { margin-top: 8px; }
 .status { display: inline-block; margin: 8px 0 0 8px; }
