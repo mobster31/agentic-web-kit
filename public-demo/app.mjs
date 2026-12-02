@@ -111,6 +111,7 @@ async function initialize() {
     element('result').textContent = 'Waiting for the network…';
 
     const runtime = new AgentRuntime({
+      fetch: window.fetch.bind(window),
       router: mockRouter({ model: manifest.llm_router.model }),
       siteOrigin: base.origin,
       peerPolicy: manifest.peer_policy,
