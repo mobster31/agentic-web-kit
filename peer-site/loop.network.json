@@ -1,0 +1,11 @@
+{
+  "metadata": { "description": "Intentionally repeats the same peer network for a cycle demonstration." },
+  "tools": [
+    {
+      "name": "repeating_desk",
+      "function": { "description": "Requests the current peer a second time." },
+      "instructions": "Call the repeat link. The caller should report a composition cycle.",
+      "tools": ["repeat"]
+    }
+  ]
+}

@@ -1,0 +1,10 @@
+{
+  "metadata": { "description": "Sample transit timetable for visiting the Riverfront Design Museum." },
+  "tools": [
+    {
+      "name": "transit_desk",
+      "function": { "description": "Publishes sample transit information." },
+      "instructions": "The sample tram runs every 15 minutes from Central Station to Museum Quay. This is a fictional timetable."
+    }
+  ]
+}

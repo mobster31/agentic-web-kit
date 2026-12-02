@@ -1,0 +1,13 @@
+{
+  "version": "0.3",
+  "brand": { "name": "Open Agentic Web Kit" },
+  "llm_router": { "kind": "mock", "model": "deterministic-demo", "byok": false },
+  "allowed_peers": ["https://raw.githubusercontent.com"],
+  "peer_policy": { "allowed_origins": ["https://raw.githubusercontent.com"] },
+  "networks": [
+    { "name": "visit", "front_man": "visit_guide", "hocon": "visit.network.json" },
+    { "name": "denied", "front_man": "guide", "hocon": "denied.network.json" },
+    { "name": "invalid", "front_man": "guide", "hocon": "invalid.network.json" },
+    { "name": "cycle", "front_man": "guide", "hocon": "cycle.network.json" }
+  ]
+}

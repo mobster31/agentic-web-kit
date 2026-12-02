@@ -1,0 +1,11 @@
+{
+  "metadata": { "description": "Intentionally invalid network for the validation demonstration." },
+  "tools": [
+    {
+      "name": "guide",
+      "function": { "description": "Intentionally refers to a missing agent." },
+      "instructions": "Request a node that is absent from the published graph.",
+      "tools": ["missing_agent"]
+    }
+  ]
+}

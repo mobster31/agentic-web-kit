@@ -1,0 +1,11 @@
+{
+  "metadata": { "description": "Demonstrates detection of a repeated peer reference." },
+  "tools": [
+    {
+      "name": "guide",
+      "function": { "description": "Calls a deliberately repeating peer network." },
+      "instructions": "Delegate to the peer that demonstrates a cycle.",
+      "tools": ["repeat"]
+    }
+  ]
+}

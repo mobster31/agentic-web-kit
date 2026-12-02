@@ -1,0 +1,18 @@
+{
+  "metadata": { "description": "Plan a visit to a sample venue by reading the current page and consulting a transit peer." },
+  "tools": [
+    {
+      "name": "visit_guide",
+      "function": { "description": "Coordinates venue and transit information." },
+      "instructions": "Ask the venue desk and transit information peer, and offer to put this visit in the demo plan.",
+      "allow": { "to_downstream": { "sly_data": { "transit": ["locale"] } } },
+      "tools": ["venue_desk", "transit", { "action": "save_visit" }]
+    },
+    {
+      "name": "venue_desk",
+      "function": { "description": "Reads the official sample details displayed on the visit page." },
+      "instructions": "Use the venue details from the page action and report the hours and admission.",
+      "tools": [{ "action": "read_venue" }]
+    }
+  ]
+}

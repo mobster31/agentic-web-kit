@@ -1,0 +1,72 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="A deterministic browser demo of the Open Agentic Web Kit with a sample visit planner and inspectable execution.">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; connect-src 'self' https://raw.githubusercontent.com; object-src 'none'; base-uri 'none'; form-action 'none'">
+  <title>Open Agentic Web Kit — Visit planner</title>
+  <link rel="stylesheet" href="styles.css">
+  <script type="module" src="app.mjs"></script>
+</head>
+<body>
+  <main>
+    <header class="top">
+      <a class="wordmark" href="./">Open Agentic Web Kit</a>
+      <a class="manifest" href="agent-manifest.json">View manifest <span aria-hidden="true">↗</span></a>
+    </header>
+    <section class="intro" aria-labelledby="title">
+      <h1>Plan a museum visit</h1>
+      <p>Two browser agents read the venue’s sample details and consult a separate transit network with your approval. This preview uses a deterministic simulator and fictional data.</p>
+    </section>
+    <div class="workspace">
+      <section class="panel venue" aria-labelledby="venue-title">
+        <h2 id="venue-title">Riverfront Design Museum</h2>
+        <dl id="venue-data">
+          <div><dt>Hours</dt><dd id="venue-hours">Tue–Sun, 10:00–18:00</dd></div>
+          <div><dt>Admission</dt><dd id="venue-admission">Free</dd></div>
+          <div><dt>Stop</dt><dd id="venue-stop">Museum Quay</dd></div>
+        </dl>
+        <p id="saved-visit" class="receipt" hidden role="status"></p>
+      </section>
+      <section class="panel controls" aria-labelledby="run-title">
+        <h2 id="run-title">Run the network</h2>
+        <form id="run-form">
+          <label for="scenario">Scenario</label>
+          <select id="scenario">
+            <option value="visit">Plan a visit</option>
+            <option value="denied">Origin outside the policy</option>
+            <option value="invalid">Invalid network</option>
+            <option value="cycle">Repeated peer reference</option>
+            <option value="budget">Request budget exhausted</option>
+          </select>
+          <p id="scenario-summary" class="description">Ask for venue hours, admission, and transit.</p>
+          <button type="submit" id="run" disabled>Run scenario</button>
+          <p id="status" class="status" role="status">Loading manifest…</p>
+        </form>
+      </section>
+    </div>
+    <div class="workspace results">
+      <section class="panel" aria-labelledby="result-title">
+        <h2 id="result-title">Result</h2>
+        <pre id="result" aria-live="polite">Run a scenario to see the result.</pre>
+      </section>
+      <section class="panel" aria-labelledby="trace-title">
+        <h2 id="trace-title">Execution trace</h2>
+        <ol id="trace" tabindex="0" aria-label="Execution events"></ol>
+        <p id="trace-empty" class="description">Consent decisions, action results, and errors appear here.</p>
+      </section>
+    </div>
+  </main>
+  <dialog id="prompt" aria-labelledby="prompt-title" aria-describedby="prompt-detail">
+    <form method="dialog">
+      <h2 id="prompt-title"></h2>
+      <p id="prompt-detail"></p>
+      <div class="prompt-actions">
+        <button type="submit" value="deny" class="secondary" autofocus>Deny</button>
+        <button type="submit" value="allow" id="prompt-allow">Allow this run</button>
+      </div>
+    </form>
+  </dialog>
+</body>
+</html>

@@ -1,0 +1,11 @@
+{
+  "metadata": { "description": "Show that a peer outside the allowed origins is blocked before contact." },
+  "tools": [
+    {
+      "name": "guide",
+      "function": { "description": "Demonstrates the origin policy." },
+      "instructions": "Request a sample peer outside the site's policy.",
+      "tools": ["https://example.invalid/transit"]
+    }
+  ]
+}

@@ -1,0 +1,9 @@
+{
+  "version": "0.3",
+  "brand": { "name": "Sample transit information" },
+  "llm_router": { "kind": "mock", "model": "peer-demo-metadata", "byok": false },
+  "networks": [
+    { "name": "transit", "front_man": "transit_desk", "hocon": "transit.network.json" },
+    { "name": "loop", "front_man": "repeating_desk", "hocon": "loop.network.json" }
+  ]
+}

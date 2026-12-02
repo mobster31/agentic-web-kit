@@ -1,0 +1,7 @@
+{
+  "version": 1,
+  "networks": {
+    "visit": { "transit": "https://raw.githubusercontent.com/mobster31/agentic-web-kit/main/peer-site/transit" },
+    "cycle": { "repeat": "https://raw.githubusercontent.com/mobster31/agentic-web-kit/main/peer-site/loop" }
+  }
+}

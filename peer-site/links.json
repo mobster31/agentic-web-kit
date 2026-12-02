@@ -1,0 +1,6 @@
+{
+  "version": 1,
+  "networks": {
+    "loop": { "repeat": "https://raw.githubusercontent.com/mobster31/agentic-web-kit/main/peer-site/loop" }
+  }
+}
